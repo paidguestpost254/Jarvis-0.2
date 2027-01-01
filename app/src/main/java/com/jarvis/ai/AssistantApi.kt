@@ -22,7 +22,7 @@ object AssistantApi {
                 .toString()
         }
         val url = if (provider == "OpenAI") "https://api.openai.com/v1/chat/completions"
-                  else "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=$apiKey"
+                  else "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$apiKey"
         val builder = Request.Builder().url(url).post(json.toRequestBody("application/json".toMediaType()))
         if (provider == "OpenAI") builder.header("Authorization", "Bearer $apiKey")
         val response = client.newCall(builder.build()).execute()
